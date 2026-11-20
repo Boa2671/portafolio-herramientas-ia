@@ -11,20 +11,28 @@ def clasificar(imagen):
     if imagen is None:
         return {}
 
-    # El pipeline devuelve una lista de diccionarios con 'label' y 'score'
+    # Obtener predicciones y filtrar las 3 más probables
     resultados = clasificador_pipe(imagen)
-
-    # Devolver un diccionario {etiqueta: probabilidad} con las 3 más probables
     return {pred["label"]: pred["score"] for pred in resultados[:3]}
 
 
-# Crear la interfaz de Gradio
-demo = gr.Interface(
-    fn=clasificar,
-    inputs=gr.Image(type="pil", label="Cargar Imagen"),
-    outputs=gr.Label(num_top_classes=3, label="Predicciones"),
-    title="Clasificación de Imágenes con MobileNetV2",
-)
+# Construir la interfaz con gr.Blocks
+with gr.Blocks() as demo:
+    gr.HTML("<h1 style='text-align: center;'>¿Qué hay en la foto?</h1>")
+    gr.Markdown(
+        "Esta aplicación utiliza el modelo `google/mobilenet_v2_1.0_224` para"
+        " clasificar imágenes.",
+        elem_classes="text-center",
+    )
+
+    with gr.Row():
+        with gr.Column():
+            input_img = gr.Image(type="pil", label="Cargar Imagen")
+            btn = gr.Button("Clasificar")
+        with gr.Column():
+            output_label = gr.Label(num_top_classes=3, label="Predicciones")
+
+    btn.click(fn=clasificar, inputs=input_img, outputs=output_label)
 
 if __name__ == "__main__":
     demo.launch()
