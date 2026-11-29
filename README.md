@@ -15,9 +15,8 @@ Voy en segundo semestre de la carrera de Ingeniería en IA, me interesa la **est
 [¿Qué hay en la foto? · mi Space](https://huggingface.co/spaces/Boa2671/que-hay-en-la-foto)
 
 ## Mi proyecto
-[Repositorio del equipo A1](https://github.com/usuario/in1050-a1-vehiculos) · [Space del proyecto]
-(https://huggingface.co/spaces/usuario/nombre)
-
+[Repositorio del equipo A1](https://github.com/usuario/in1050-a1-vehiculos) 
+[Space del proyecto](https://huggingface.co/spaces/Boa2671/in1050-2-tutor)
 
 ## Mi proyecto
 * [Repositorio del equipo 2](https://github.com/Boa2671/in1050-2-tutor)
